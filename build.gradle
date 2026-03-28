@@ -1,0 +1,35 @@
+plugins {
+	id 'fabric-loom' version '1.7.4'
+	id 'maven-publish'
+}
+
+version = "1.0.0"
+group = "com.example"
+
+repositories {
+	maven { url = "https://maven.fabricmc.net/" }
+	mavenCentral()
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:1.21.11"
+
+	// This is the standard way to use Official Mappings in Loom 1.7
+	mappings loom.officialMojangMappings()
+
+	modImplementation "net.fabricmc:fabric-loader:0.16.10"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:0.100.7+1.21"
+}
+
+
+
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
